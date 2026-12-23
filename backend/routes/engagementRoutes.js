@@ -1,0 +1,14 @@
+﻿const router = require('express').Router();
+const ctrl = require('../controllers/engagementController');
+const { protect } = require('../middleware/authMiddleware');
+router.post('/newsletter/subscribe', ctrl.subscribeNewsletter);
+router.get('/banners', ctrl.getBanners);
+router.get('/popup', ctrl.getPopup);
+router.get('/notifications', protect, ctrl.getNotifications);
+router.delete('/notifications', protect, ctrl.deleteAllNotifications);
+router.delete('/notifications/:id', protect, ctrl.deleteNotification);
+router.patch('/notifications/:id/read', protect, ctrl.markNotificationRead);
+router.get('/reminders', protect, ctrl.listReminders);
+router.post('/reminders', protect, ctrl.createReminder);
+router.delete('/reminders/:id', protect, ctrl.deleteReminder);
+module.exports = router;

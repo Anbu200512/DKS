@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/wishlistController');
+const { protect } = require('../middleware/authMiddleware');
+router.get('/shared/:token', ctrl.getShared);
+router.use(protect);
+router.get('/', ctrl.getWishlist);
+router.post('/', ctrl.add);
+router.post('/share', ctrl.share);
+router.post('/:productId/move-to-cart', ctrl.moveToCart);
+router.delete('/:productId', ctrl.remove);
+module.exports = router;

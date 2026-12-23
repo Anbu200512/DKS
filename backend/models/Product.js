@@ -1,0 +1,43 @@
+const mongoose = require('mongoose');
+
+const productSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, index: 'text' },
+  slug: { type: String, required: true, unique: true, lowercase: true, index: true },
+  description: { type: String, required: true },
+  shortDescription: { type: String, default: '' },
+  category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true, index: true },
+  subcategory: { type: String, default: '' },
+  material: { type: String, default: '' },
+  size: { type: String, default: '' },
+  sellingPrice: { type: Number, default: 0 },
+  mrp: { type: Number, default: 0 },
+  videoUrl: { type: String, default: '' },
+  shippingClass: { type: String, default: '' },
+  fragile: { type: Boolean, default: false },
+  images: [{ url: String, publicId: String, folder: String, format: String }],
+  price: { type: Number, required: true, min: 0 },
+  compareAtPrice: { type: Number, default: 0 },
+  costPrice: { type: Number, default: 0 },
+  taxPercent: { type: Number, default: 0 },
+  stock: { type: Number, default: 0 },
+  lowStockThreshold: { type: Number, default: 5 },
+  sku: { type: String, default: '', index: true },
+  personalizationOptions: { allowed: { type: Boolean, default: false }, fields: [String] },
+  occasions: [{ type: String, index: true }],
+  recipients: [{ type: String, index: true }],
+  colors: [{ type: String }],
+  tags: [{ type: String }],
+  ratingAvg: { type: Number, default: 0 },
+  ratingCount: { type: Number, default: 0 },
+  isBestseller: { type: Boolean, default: false, index: true },
+  isFeatured: { type: Boolean, default: false, index: true },
+  isNew: { type: Boolean, default: false },
+  isActive: { type: Boolean, default: true, index: true },
+  giftWrappingAvailable: { type: Boolean, default: true },
+  weight: Number,
+  dimensions: { length: Number, width: Number, height: Number },
+  specifications: { type: Map, of: String, default: {} },
+}, { timestamps: true, suppressReservedKeysWarning: true });
+
+productSchema.index({ name: 'text', description: 'text', tags: 'text' });
+module.exports = mongoose.model('Product', productSchema);
