@@ -32,6 +32,9 @@ async function connectDB() {
   }
 
   const configuredUri = env.mongoUri.trim();
+  console.log('MongoDB URI configured:', Boolean(configuredUri));
+console.log('MongoDB URI protocol:', configuredUri.split('://')[0]);
+console.log('MongoDB URI contains database:', configuredUri.split('/')[3]?.split('?')[0] || 'Not detected');
   const uri = useAtlasSrvUri(configuredUri);
   if (uri !== configuredUri) {
     console.warn(`Converted legacy Atlas seedlist to SRV URI: ${redactMongoUri(uri)}`);
